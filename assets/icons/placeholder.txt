@@ -1,0 +1,1 @@
+This folder is for esports organization SVG icons. All social media and match icons are currently generated inline dynamically via SVG for maximum performance and compatibility.

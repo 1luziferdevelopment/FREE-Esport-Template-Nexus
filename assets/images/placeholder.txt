@@ -1,0 +1,1 @@
+This folder is for esports organization image assets. All icons and images are currently generated inline dynamically via SVG for maximum performance and compatibility.

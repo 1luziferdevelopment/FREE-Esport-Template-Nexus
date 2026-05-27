@@ -1,0 +1,232 @@
+/* ==========================================================================
+   STANDINGS PAGE STYLES
+   ========================================================================== */
+
+/* Standings Scroll Wrapper */
+.standings-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(18, 18, 26, 0.5);
+    backdrop-filter: blur(10px);
+    margin-bottom: 3rem;
+}
+
+.standings-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 980px;
+}
+
+/* Standings Table Rows */
+.standings-row {
+    position: relative;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.standings-row:last-child {
+    border-bottom: none;
+}
+
+.standings-row:hover {
+    background: rgba(0, 240, 255, 0.03);
+    box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.08);
+}
+
+.standings-row.highlighted {
+    background: linear-gradient(90deg, rgba(0, 240, 255, 0.06) 0%, transparent 100%);
+    border-left: 3px solid var(--accent-primary);
+}
+
+.standings-row.highlighted td {
+    color: #ffffff;
+}
+
+/* Placement Rank Badges */
+.standings-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.standings-rank.rank-1 {
+    background-color: #ffd700;
+    color: #0a0a0f;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+.standings-rank.rank-2 {
+    background-color: #c0c0c0;
+    color: #0a0a0f;
+    box-shadow: 0 0 10px rgba(192, 192, 192, 0.4);
+}
+
+.standings-rank.rank-3 {
+    background-color: #cd7f32;
+    color: #0a0a0f;
+    box-shadow: 0 0 10px rgba(205, 127, 50, 0.4);
+}
+
+/* Streak Indicator */
+.streak-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+}
+
+.streak-badge.streak-win {
+    background-color: rgba(0, 255, 136, 0.1);
+    color: var(--success);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+}
+
+.streak-badge.streak-loss {
+    background-color: rgba(255, 59, 92, 0.1);
+    color: var(--danger);
+    border: 1px solid rgba(255, 59, 92, 0.2);
+}
+
+.streak-badge svg {
+    margin-right: 2px;
+}
+
+/* Sortable column header arrow styles */
+.sortable-header {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Bracket Section Styles */
+.bracket-section {
+    margin-top: 5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 40px;
+}
+
+.playoff-bracket {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 2rem 0;
+    overflow-x: auto;
+    width: 100%;
+}
+
+.bracket-round {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    min-width: 250px;
+    gap: 30px;
+}
+
+.bracket-round-title {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    color: var(--accent-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.bracket-match {
+    background: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.bracket-match::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    width: 20px;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.08);
+    display: none;
+}
+
+.bracket-match-team {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.bracket-match-team.winner {
+    color: #ffffff;
+}
+
+.bracket-match-team.winner .team-name-inline {
+    color: #ffffff;
+}
+
+.bracket-match-team.winner .bracket-score {
+    color: var(--accent-primary);
+    font-weight: 700;
+}
+
+.bracket-score {
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+}
+
+.team-logo-mini {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Mobile specific table scroll features */
+@media (max-width: 768px) {
+    .standings-table-wrap {
+        border-radius: 8px;
+    }
+    
+    /* Fix first column (Rank) and second column (Team) on mobile horizontally scrollable tables */
+    .data-table th:first-child,
+    .data-table td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 10;
+        background-color: #0b0b10;
+        width: 40px;
+        min-width: 40px;
+    }
+    
+    .data-table th:nth-child(2),
+    .data-table td:nth-child(2) {
+        position: sticky;
+        left: 40px;
+        z-index: 10;
+        background-color: #0b0b10;
+        min-width: 180px;
+    }
+    
+    .data-table th, .data-table td {
+        padding: 0.95rem 1rem;
+    }
+}
